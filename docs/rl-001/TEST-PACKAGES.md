@@ -1,0 +1,23 @@
+# 测试包下载来源和验证状态
+
+## 现在可以下载的两份官方基础包
+
+| 组件 | 版本与官方来源 | 已验证 ZIP SHA-256 |
+| --- | --- | --- |
+| 游戏本体基础包 | [无名杀 v1.11.5.2 Release](https://github.com/libnoname/noname/releases/tag/v1.11.5.2) 中的 [noname.core.zip](https://github.com/libnoname/noname/releases/download/v1.11.5.2/noname.core.zip) | `4cab34ed6736aa25bdae615ce7a2acfa18bd30e1a2ac0dce924a395726360dc5` |
+| 测试扩展基础包 | [FlyBird_AI v4.4.4 Release](https://github.com/WeiqiaoCode/FlyBird_AI/releases/tag/v4.4.4) 中的 [wuming_ai_v4.4.4.zip](https://github.com/WeiqiaoCode/FlyBird_AI/releases/download/v4.4.4/wuming_ai_v4.4.4.zip) | `7e191a9a8ecbfd3a9e143ee99d3c9115e4ac9151eb7ca31ca5987030e18e3c3e` |
+
+两个 ZIP 均已实际下载并与公开的 SHA-256 核对。这里的文件是**上游／历史公开基础包**，不是项目当前本地验收快照。两者不能直接作为 `identity8-standard-local-manual-7ai-v1` 的正式签收环境。
+
+## 为什么还不能签收
+
+- 游戏本体的 `noname.js` 与现有测试本体匹配，但上游 `mode/identity.js` 不匹配。现有测试本体含本地修复，需找齐差异并用相同范围重新比对。上游代码许可见 [LICENSE](https://github.com/libnoname/noname/blob/v1.11.5.2/LICENSE)；这不能替代对额外字体、音频和图片等素材的核对。
+- FlyBird_AI 上一公开包的 `extension.js` 和决策引擎都与当前工作快照不同，不能因为都叫 4.4.4 就视为相同。扩展的完整发布清单还要覆盖实际运行中引用的权重、静态文件和依赖。
+- 不上传整个开发目录。只发新生成、审核通过的文件；旧交付件、浏览器配置、数据、个人存档和原始对局不进仓库。
+
+## 发布检查
+
+- [ ] 逐文件比较基础包和本地验收快照；确定源代码差异、运行所需资源及其分发依据。若分发补丁，明确适用的基础 ZIP 校验值和差异范围。
+- [ ] 测试扩展与宿主分别保留清单。其中宿主可采用官网基础包 + 已审查差异补丁，不必重复分发资源。
+- [ ] 用干净目录复核扩展加载及八人标准身份场，分别记录托管自动回归与真人手动，未实测不得记通过。
+- [ ] 最终给协作者一个页面，列清各下载链接、版本和完整校验值；有权分发的大包可用 Release 附件。不要把安装包提交到 Git 历史。
