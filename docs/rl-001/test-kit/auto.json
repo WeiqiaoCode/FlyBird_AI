@@ -1,0 +1,29 @@
+{
+  "mode": "identity",
+  "identity_mode": "normal",
+  "player_number": 8,
+  "offline": true,
+  "roles": {
+    "zhu": 1,
+    "zhong": 2,
+    "fan": 4,
+    "nei": 1
+  },
+  "rule": "identity-m04-rules-v7",
+  "id": "identity8-standard-local-auto-regression-v1",
+  "localSeat": "native-auto",
+  "forceAuto": true,
+  "otherSeats": 7,
+  "seeds": [
+    781214,
+    781315,
+    781416,
+    781517,
+    781618,
+    781719,
+    781820,
+    781921,
+    782022,
+    782123
+  ]
+}
